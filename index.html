@@ -70,7 +70,7 @@
   .scope{font-size:14.5px;color:var(--ink-3);margin-top:14px}
   .links{display:flex;flex-wrap:wrap;gap:22px;margin-top:16px;font-size:16px;font-weight:500}
   .thesis{padding:22px 24px;background:var(--accent-2);border-radius:8px}
-  .thesis h3{font-size:19px}
+  .thesis h3{font-size:19px;margin:0}
   .thesis p{margin:0;color:var(--ink-2)}
 
   /* charts */
@@ -284,7 +284,6 @@
 
       <div class="thesis">
         <h3>Master's thesis: camera and ISP parameter optimization for edge AI</h3>
-        <p>At BSH Hausgeräte (Bosch Group), starting January 2027. How image-signal-processing settings affect the accuracy of vision models running on embedded hardware.</p>
       </div>
     </div>
   </section>
@@ -372,8 +371,10 @@
           <h3>Quality Control Intern</h3>
           <p class="org">Tata Motors, Lucknow</p>
           <ul>
-            <li>Trained and deployed CNN-based visual inspection on a live body-in-white paint-shop line (NVIDIA Quadro P4000, dual Basler cameras).</li>
-            <li>Classified three defect types with automated flagging, cutting manual inspection time by 7 to 10 minutes per vehicle.</li>
+            <li>Deployed a CNN-based visual inspection system on the live assembly line in the Body-in-White (BIW) paint shop, running on an NVIDIA Quadro P4000 GPU with dual Basler acA2440 cameras.</li>
+            <li>Designed and automated the full data pipeline: extracting large volumes of live camera-feed data directly on the line and preprocessing it (noise suppression, resizing, augmentation), with data-quality checks at every stage before classification and automated flagging.</li>
+            <li>Used the existing manual inspection process as a statistical baseline, then trained, evaluated and benchmarked the model against it across three real defect classes: paint and sealant runoff, scratches and craters, and edge defects.</li>
+            <li>Cut inspection time by 7 to 10 minutes per vehicle with measurable gains in detection reliability, and learned that a model is only as good as its data: I spent as much time on data quality as on the model itself.</li>
           </ul>
         </div>
       </div>
@@ -408,7 +409,7 @@
       <dl class="skills">
         <dt>Languages</dt><dd>Python, C++, embedded C</dd>
         <dt>LLMs and agents</dt><dd>Multi-agent orchestration with LangGraph, custom MCP servers, agentic and standard RAG, prompt and context engineering, tool calling</dd>
-        <dt>Evaluation</dt><dd>Benchmark design, ablation studies, bootstrap confidence intervals, LLM-as-judge and its validation, latency profiling</dd>
+        <dt>AI evaluation</dt><dd>Evaluation metrics design (accuracy, AP50, recall, attack success rate, latency), systematic model and system comparisons, benchmark design, ablation studies, bootstrap confidence intervals, LLM-as-judge and its validation, latency profiling on GPU and CPU</dd>
         <dt>Vision and robotics</dt><dd>YOLOv8, CNN-based inspection, OpenCV, ROS 2, MoveIt 2, RGB-D perception and sensor fusion</dd>
         <dt>Infrastructure</dt><dd>FastAPI, Gradio, Streamlit, Qdrant, ChromaDB, Ollama, PostgreSQL, Docker, Git, GitHub Actions, AWS</dd>
         <dt>Certifications</dt><dd>AWS Certified Cloud Practitioner; Databricks Generative AI Fundamentals</dd>
