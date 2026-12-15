@@ -113,6 +113,9 @@
   .contact p{font:400 20px/1.55 var(--serif);color:var(--ink-2);max-width:32em}
   footer{border-top:1px solid var(--rule);padding:28px 0 48px;color:var(--ink-3);font-size:14px}
 
+  /* justified body text: every line ends at the same right edge */
+  p, li, dd{text-align:justify; text-justify:inter-word; -webkit-hyphens:auto; hyphens:auto}
+  .sub, .stack, .skills dt, .project dt, .entry .when, .facts dd, .links{text-align:left; -webkit-hyphens:manual; hyphens:manual}
   @media (max-width:860px){
     .page{padding:0 22px}
     .top nav{display:none}
