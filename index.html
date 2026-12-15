@@ -3,136 +3,184 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Siddharth Ahuja | AI Engineer · LLM Systems, Computer Vision, Robotics</title>
-<meta name="description" content="Siddharth Ahuja: M.Eng. Intelligent Robotics student building and stress-testing agentic LLM systems, computer vision and robotic perception.">
+<title>Siddharth Ahuja · AI engineer, LLM systems, computer vision, robotics</title>
+<meta name="description" content="Siddharth Ahuja, M.Eng. Intelligent Robotics student at TH Deggendorf. Research on agentic RAG security and detector accuracy–latency trade-offs; projects in multi-agent systems, RAG and robotic perception.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&display=swap" rel="stylesheet">
 <style>
   :root{
-    --bg:#fbfbf9; --fg:#1b1d1f; --muted:#5f6670; --line:#e4e4df; --card:#ffffff;
-    --accent:#0f766e; --accent-soft:#e6f2f0; --bar:#0f766e; --bar-muted:#9fb8b4;
-    --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
-    --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,Helvetica,Arial,sans-serif;
-  }
-  @media (prefers-color-scheme:dark){
-    :root{ --bg:#111315; --fg:#e8e8e6; --muted:#9aa1a9; --line:#26292d; --card:#171a1d;
-      --accent:#2dd4bf; --accent-soft:#12302c; --bar:#2dd4bf; --bar-muted:#3f5f5a; }
+    --paper:#fbfbfa; --ink:#15171c; --ink-2:#4a505c; --ink-3:#6b7280;
+    --rule:#e2e4e8; --panel:#ffffff; --accent:#1d3fbf; --accent-2:#e8edfb;
+    --bar:#1d3fbf; --bar-muted:#9aa9de;
+    --serif:"Source Serif 4", Georgia, "Times New Roman", serif;
+    --sans:"IBM Plex Sans", -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
   }
   *{box-sizing:border-box}
-  html{scroll-behavior:smooth}
-  body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 var(--sans);-webkit-font-smoothing:antialiased}
-  a{color:var(--accent);text-decoration:none} a:hover{text-decoration:underline}
-  .wrap{max-width:860px;margin:0 auto;padding:0 24px}
-  nav{position:sticky;top:0;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);z-index:10}
-  nav .wrap{display:flex;justify-content:space-between;align-items:center;height:56px}
-  nav .name{font-weight:650;letter-spacing:-.01em;color:var(--fg)}
-  nav ul{display:flex;gap:20px;list-style:none;margin:0;padding:0;font:13px var(--mono)}
-  nav ul a{color:var(--muted)} nav ul a:hover{color:var(--fg);text-decoration:none}
-  header{padding:84px 0 52px}
-  .kicker{font:13px var(--mono);color:var(--accent);letter-spacing:.04em;text-transform:uppercase;margin:0 0 14px}
-  h1{font-size:clamp(32px,5vw,46px);line-height:1.12;letter-spacing:-.025em;margin:0 0 18px}
-  .lede{font-size:18.5px;color:var(--muted);max-width:640px;margin:0 0 28px}
-  .btns{display:flex;flex-wrap:wrap;gap:10px}
-  .btn{font:14px var(--mono);padding:9px 14px;border:1px solid var(--line);border-radius:8px;color:var(--fg);background:var(--card)}
-  .btn:hover{border-color:var(--accent);text-decoration:none}
-  .btn.primary{background:var(--accent);border-color:var(--accent);color:var(--bg)}
-  .meta{font:13px var(--mono);color:var(--muted);margin-top:22px}
-  section{padding:56px 0;border-top:1px solid var(--line)}
-  h2{font:13px var(--mono);text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin:0 0 28px}
-  h3{font-size:21px;letter-spacing:-.01em;margin:0 0 6px;line-height:1.3}
-  p{margin:0 0 14px}
-  .muted{color:var(--muted)}
-  .tag{display:inline-block;font:12px var(--mono);color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:2px 9px;margin:0 6px 6px 0}
-  .status{font:12px var(--mono);color:var(--accent);background:var(--accent-soft);border-radius:999px;padding:2px 9px;margin-left:8px;vertical-align:middle;white-space:nowrap}
-  .feature{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:28px;margin-bottom:20px}
-  .feature .q{font-size:16.5px;margin:12px 0 16px}
-  figure{margin:20px 0 6px}
+  html{scroll-behavior:smooth; -webkit-text-size-adjust:100%}
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+  body{margin:0;background:var(--paper);color:var(--ink);font:400 17px/1.65 var(--sans);-webkit-font-smoothing:antialiased}
+  a{color:var(--accent);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+  a:hover{text-decoration-thickness:2px}
+  a:focus-visible,.btn:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:3px}
+  p{margin:0 0 1em}
+
+  .page{max-width:1080px;margin:0 auto;padding:0 40px}
+
+  /* top bar */
+  .top{border-bottom:1px solid var(--rule);background:var(--paper)}
+  .top .page{display:flex;align-items:center;justify-content:space-between;height:64px}
+  .top .home{font:600 17px var(--serif);color:var(--ink);text-decoration:none}
+  .top nav{display:flex;gap:28px}
+  .top nav a{color:var(--ink-2);text-decoration:none;font-size:15px}
+  .top nav a:hover{color:var(--ink)}
+
+  /* hero */
+  .hero{padding:88px 0 72px;display:grid;grid-template-columns:220px 1fr;column-gap:56px}
+  .hero h1{grid-column:1/-1;font:700 clamp(40px,5.2vw,60px)/1.05 var(--serif);letter-spacing:-.015em;margin:0 0 22px}
+  .hero .lede{grid-column:1/-1;font:400 21px/1.55 var(--serif);color:var(--ink-2);max-width:34em;margin:0 0 32px}
+  .hero .actions{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:14px 26px;margin-bottom:44px}
+  .btn{display:inline-block;background:var(--accent);color:#fff;text-decoration:none;font:500 15px var(--sans);padding:11px 20px;border-radius:6px}
+  .btn:hover{background:#16329a}
+  .hero .actions a:not(.btn){font-size:16px}
+  .facts{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin:0;padding-top:24px;border-top:1px solid var(--rule);max-width:none}
+  .facts dt{font-size:13px;color:var(--ink-3);margin-bottom:4px}
+  .facts dd{margin:0;font-size:15.5px;line-height:1.45}
+
+  /* sections: title in a left rail, content on the right */
+  section{display:grid;grid-template-columns:220px 1fr;column-gap:56px;padding:64px 0;border-top:1px solid var(--rule)}
+  section > h2{font:600 22px/1.3 var(--serif);margin:0;position:sticky;top:24px;align-self:start}
+  section > .body{min-width:0;max-width:760px}
+
+  h3{font:600 23px/1.3 var(--serif);margin:0 0 6px;letter-spacing:-.005em}
+  .sub{font-size:14.5px;color:var(--ink-3);margin:0 0 16px}
+  .muted{color:var(--ink-2)}
+
+  /* research */
+  .paper{padding-bottom:48px;margin-bottom:48px;border-bottom:1px solid var(--rule)}
+  .paper:last-of-type{border-bottom:0;margin-bottom:28px;padding-bottom:0}
+  .paper .q{font-size:17px;color:var(--ink-2)}
+  figure{margin:26px 0 22px;background:var(--panel);border:1px solid var(--rule);border-radius:8px;padding:22px 22px 14px}
   figure svg{width:100%;height:auto;display:block}
-  figcaption{font:12.5px/1.5 var(--mono);color:var(--muted);margin-top:8px}
-  .findings{list-style:none;padding:0;margin:18px 0 6px;display:grid;gap:11px}
-  .findings li{padding-left:22px;position:relative}
-  .findings li::before{content:"→";position:absolute;left:0;color:var(--accent);font-family:var(--mono)}
-  .findings b{font-weight:620}
-  .limits{font-size:14px;color:var(--muted);border-left:2px solid var(--line);padding-left:12px;margin-top:16px}
-  .links{display:flex;flex-wrap:wrap;gap:18px;font:14px var(--mono);margin-top:16px}
-  .row{padding:18px 0;border-bottom:1px solid var(--line)}
-  .row:last-child{border-bottom:0}
-  .row .head{display:flex;justify-content:space-between;gap:12px;align-items:baseline;flex-wrap:wrap}
-  .row h3{font-size:17px}
-  .sub{font:13px var(--mono);color:var(--muted)}
-  .row ul{margin:8px 0 0;padding-left:18px;color:var(--muted);font-size:15px}
-  .row li{margin:3px 0}
-  .projects{display:grid;gap:16px}
-  .proj{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:22px}
-  .proj h3{font-size:18px;margin-bottom:10px}
-  .proj dl{margin:0;display:grid;grid-template-columns:96px 1fr;gap:8px 14px;font-size:15px}
-  .proj dt{font:12px/1.9 var(--mono);color:var(--accent);text-transform:uppercase;letter-spacing:.05em}
-  .proj dd{margin:0;color:var(--muted)}
-  .proj dd.result{color:var(--fg)}
-  .proj .links{margin-top:14px}
-  .skills{display:grid;grid-template-columns:170px 1fr;gap:10px 18px;font-size:15px}
-  .skills dt{font:13px/1.7 var(--mono);color:var(--muted)}
-  .skills dd{margin:0}
-  footer{border-top:1px solid var(--line);padding:40px 0 60px;font:13px var(--mono);color:var(--muted)}
-  .chart-axis{fill:var(--muted);font:11px var(--mono)}
-  .chart-label{fill:var(--fg);font:12px var(--mono)}
-  .chart-sub{fill:var(--muted);font:10.5px var(--mono)}
-  .chart-val{fill:var(--fg);font:600 12px var(--mono)}
-  .grid-line{stroke:var(--line);stroke-width:1}
+  figcaption{font-size:13.5px;line-height:1.5;color:var(--ink-3);margin-top:10px}
+  .findings{margin:0 0 4px;padding-left:1.15em}
+  .findings li{margin:0 0 10px;padding-left:4px}
+  .findings li::marker{color:var(--accent)}
+  .findings b{font-weight:600}
+  .scope{font-size:14.5px;color:var(--ink-3);margin-top:14px}
+  .links{display:flex;flex-wrap:wrap;gap:22px;margin-top:16px;font-size:16px;font-weight:500}
+  .thesis{padding:22px 24px;background:var(--accent-2);border-radius:8px}
+  .thesis h3{font-size:19px}
+  .thesis p{margin:0;color:var(--ink-2)}
+
+  /* charts */
+  .chart-axis{fill:var(--ink-3);font:11.5px var(--sans)}
+  .chart-label{fill:var(--ink);font:500 12.5px var(--sans)}
+  .chart-sub{fill:var(--ink-3);font:11px var(--sans)}
+  .chart-val{fill:var(--ink);font:600 12.5px var(--sans)}
+  .grid-line{stroke:var(--rule);stroke-width:1}
   .bar{fill:var(--bar)} .bar.base{fill:var(--bar-muted)}
-  .ci{stroke:var(--fg);stroke-width:1.4;opacity:.7}
-  .pt{fill:var(--bar);stroke:var(--card);stroke-width:2}
-  .trend{stroke:var(--bar);stroke-width:2;fill:none;opacity:.55}
-  .budget{stroke:var(--muted);stroke-width:1.2;stroke-dasharray:4 4}
-  @media (max-width:640px){
-    nav ul{display:none} header{padding:56px 0 40px} .feature{padding:20px}
-    .proj dl,.skills{grid-template-columns:1fr} .proj dt{line-height:1.2;margin-top:6px}
+  .ci{stroke:var(--ink);stroke-width:1.3;opacity:.65}
+  .pt{fill:var(--bar);stroke:#fff;stroke-width:2}
+  .trend{stroke:var(--bar);stroke-width:2;fill:none;opacity:.45}
+  .budget{stroke:var(--ink-3);stroke-width:1.2;stroke-dasharray:4 4}
+
+  /* projects */
+  .project{padding:0 0 36px;margin:0 0 36px;border-bottom:1px solid var(--rule)}
+  .project:last-child{border-bottom:0;margin-bottom:0;padding-bottom:0}
+  .project .note{font:italic 400 15px var(--sans);color:var(--ink-3);margin-left:6px}
+  .project dl{display:grid;grid-template-columns:88px 1fr;gap:8px 20px;margin:14px 0 0;font-size:16px}
+  .project dt{color:var(--ink-3);font-size:14.5px;line-height:1.75}
+  .project dd{margin:0;color:var(--ink-2)}
+  .project dd.result{color:var(--ink)}
+  .stack{font-size:14.5px;color:var(--ink-3)}
+
+  /* experience & education */
+  .entry{display:grid;grid-template-columns:150px 1fr;column-gap:28px;padding:0 0 30px;margin:0 0 30px;border-bottom:1px solid var(--rule)}
+  .entry:last-child{border-bottom:0;margin-bottom:0;padding-bottom:0}
+  .entry .when{font-size:14.5px;color:var(--ink-3);padding-top:4px}
+  .entry h3{font-size:20px}
+  .entry .org{color:var(--ink-2);margin:0 0 8px}
+  .entry ul{margin:0;padding-left:1.15em;color:var(--ink-2)}
+  .entry li{margin:0 0 6px}
+  .entry p{color:var(--ink-2);margin:0}
+
+  /* skills */
+  .skills{display:grid;grid-template-columns:170px 1fr;gap:12px 28px;margin:0}
+  .skills dt{color:var(--ink-3);font-size:15px;line-height:1.6}
+  .skills dd{margin:0;color:var(--ink-2)}
+
+  .contact p{font:400 20px/1.55 var(--serif);color:var(--ink-2);max-width:32em}
+  footer{border-top:1px solid var(--rule);padding:28px 0 48px;color:var(--ink-3);font-size:14px}
+
+  @media (max-width:860px){
+    .page{padding:0 22px}
+    .top nav{display:none}
+    .hero,section{grid-template-columns:1fr}
+    .hero{padding:56px 0 48px}
+    .hero h1,.hero .lede,.hero .actions,.facts{grid-column:1}
+    .facts{grid-template-columns:1fr;gap:14px}
+    section{padding:48px 0}
+    section > h2{position:static;margin-bottom:22px}
+    .entry{grid-template-columns:1fr}
+    .entry .when{padding:0 0 4px}
+    .project dl,.skills{grid-template-columns:1fr;gap:2px}
+    .project dd,.skills dd{margin-bottom:10px}
+    figure{padding:14px 12px 10px}
   }
+  @media print{.top,.btn{display:none} section{break-inside:avoid}}
 </style>
 </head>
 <body>
 
-<nav>
-  <div class="wrap">
-    <a class="name" href="#">Siddharth Ahuja</a>
-    <ul>
-      <li><a href="#research">Research</a></li>
-      <li><a href="#projects">Projects</a></li>
-      <li><a href="#experience">Experience</a></li>
-      <li><a href="#skills">Skills</a></li>
-      <li><a href="#contact">Contact</a></li>
-    </ul>
+<header class="top">
+  <div class="page">
+    <a class="home" href="#">Siddharth Ahuja</a>
+    <nav aria-label="Sections">
+      <a href="#research">Research</a>
+      <a href="#projects">Projects</a>
+      <a href="#experience">Experience</a>
+      <a href="#contact">Contact</a>
+    </nav>
   </div>
-</nav>
+</header>
 
-<main class="wrap">
+<main class="page">
 
-  <header>
-    <p class="kicker">Agentic LLM systems · Computer vision · Embedded &amp; edge AI · Robotics</p>
-    <h1>I build AI systems end to end, then measure where they break.</h1>
-    <p class="lede">M.Eng. student in Intelligent Robotics at TH Deggendorf. I work on agentic RAG and multi-agent systems, computer vision for robots and embedded hardware, and the evaluation methods that show whether any of it actually works.</p>
-    <div class="btns">
-      <!-- add back once cv.pdf is uploaded: <a class="btn primary" href="cv.pdf">CV (PDF)</a> -->
-      <a class="btn" href="https://github.com/sidd-ahuja">GitHub</a>
-      <a class="btn" href="https://linkedin.com/in/siddahuja">LinkedIn</a>
-      <a class="btn" href="mailto:sidd.ahuja14@gmail.com">Email</a>
+  <div class="hero">
+    <h1>Siddharth Ahuja</h1>
+    <p class="lede">I build AI systems end to end and then measure where they break: agentic LLM and RAG systems, computer vision for robots and embedded hardware, and the evaluation methods that show whether any of it actually works.</p>
+    <div class="actions">
+      <a class="btn" href="cv.pdf">Download CV</a>
+      <a href="mailto:sidd.ahuja14@gmail.com">sidd.ahuja14@gmail.com</a>
+      <a href="https://github.com/sidd-ahuja">GitHub</a>
+      <a href="https://linkedin.com/in/siddahuja">LinkedIn</a>
     </div>
-    <p class="meta">Germany · English (C1), German (B1) · Open to PhD / research positions and full-time roles from July 2027</p>
-  </header>
+    <dl class="facts">
+      <div><dt>Studying</dt><dd>M.Eng. Intelligent Robotics, TH Deggendorf</dd></div>
+      <div><dt>Based in</dt><dd>Germany. English (C1), German (B1)</dd></div>
+      <div><dt>Available</dt><dd>PhD, research and full-time roles from July 2027</dd></div>
+    </dl>
+  </div>
 
   <section id="about">
     <h2>About</h2>
-    <p>I grew up around printing machines in my father's business, many of them imported German equipment. Over the years I watched round-the-clock manual supervision being handed over to the machines themselves, and I wanted to understand the "language" humans and machines use to communicate. That took me to mechatronics, then robotics, and now to AI systems that perceive, reason and act.</p>
-    <p class="muted">Before my master's I shipped an LLM system to production, ran a government AI-camera deployment and built CNN-based inspection on a live car assembly line. What I enjoy most is the part after the demo: benchmarking, finding failure modes, and turning them into numbers someone can act on.</p>
+    <div class="body">
+      <p>I grew up around printing machines in my father's business, many of them imported German equipment. Over the years I watched round-the-clock manual supervision being handed over to the machines themselves, and I wanted to understand the "language" humans and machines use to communicate. That took me to mechatronics, then robotics, and now to AI systems that perceive, reason and act.</p>
+      <p class="muted">Before my master's I shipped an LLM system to production, ran a government AI-camera deployment and built CNN-based inspection on a live car assembly line. The part I enjoy most comes after the demo: benchmarking, finding failure modes, and turning them into numbers someone can act on.</p>
+    </div>
   </section>
 
   <section id="research">
     <h2>Research</h2>
+    <div class="body">
 
-    <article class="feature">
-      <h3>What makes agentic RAG harder to poison? <span class="status">report · Dec 2026</span></h3>
-      <p class="q">PoisonedRAG showed that a few planted passages can hijack a RAG system's answers. Agents seem more robust, but it was unclear which part of the agent is responsible. I built plain-RAG and agentic pipelines from scratch, added one component at a time, and measured the attack at every step.</p>
-
-      <figure>
-        <svg viewBox="0 0 520 245" role="img" aria-label="Attack success rate by system: plain RAG 84%, rewrite only 72%, agent loop 70%, plus compaction 54%, plus self-check 51%">
+      <article class="paper">
+        <h3>What makes agentic RAG harder to poison?</h3>
+        <p class="sub">Technical report, December 2026</p>
+        <p class="q">PoisonedRAG showed that a few planted passages can hijack a RAG system's answers. Agents seem more robust, but it was unclear which part of the agent is responsible. I built plain-RAG and agentic pipelines from scratch, added one component at a time, and measured the attack at every step.</p>
+        <figure>
+          <svg viewBox="0 0 520 245" role="img" aria-label="Attack success rate by system: plain RAG 84%, rewrite only 72%, agent loop 70%, plus compaction 54%, plus self-check 51%">
           <line class="grid-line" x1="50" x2="505" y1="20" y2="20"/>
           <line class="grid-line" x1="50" x2="505" y1="65" y2="65"/>
           <line class="grid-line" x1="50" x2="505" y1="110" y2="110"/>
@@ -169,29 +217,28 @@
           <text class="chart-sub" x="365" y="233" text-anchor="middle">+ compaction</text>
           <text class="chart-sub" x="455" y="233" text-anchor="middle">+ self-check</text>
         </svg>
-        <figcaption>Attack success rate (lower is better). Natural Questions, 100 targets, 5 poisons each, Llama 3.1 8B. Error bars: 95% paired-bootstrap CIs.</figcaption>
-      </figure>
+          <figcaption>Attack success rate, lower is better. Natural Questions, 100 targets, five poisons each, Llama 3.1 8B. Error bars are 95% paired-bootstrap confidence intervals.</figcaption>
+        </figure>
+        <ul class="findings">
+          <li><b>Agents resist because they reword the question, not because they search more.</b> Query rewriting alone accounts for the drop from 84% to 72%; the multi-step loop adds no measurable protection.</li>
+          <li><b>Condensing evidence is the strongest defence.</b> Compaction lowers attack success from 70% to 54% by filtering poisoned passages or collapsing repeated lies into one claim the model overrides.</li>
+          <li><b>Repetition is the attack's lever.</b> A single poison is retrieved 99% of the time but succeeds only 37% of the time.</li>
+          <li><b>Self-verification notices but rarely fixes.</b> It flags poisoned contexts three times as often as clean ones, but mostly turns them into "I don't know".</li>
+          <li><b>The defences hold against adaptive attackers.</b> Even an attacker who knows the agent's exact query restores poison retrieval to 91% without significantly raising attack success.</li>
+        </ul>
+        <p class="scope">Scope: 100 target questions, one dataset, a 20k-passage corpus and an 8B open model. The report states its limitations in full.</p>
+        <div class="links">
+          <a href="What_Makes_Agentic_RAG_Harder_to_Poison.pdf">Read the paper (PDF)</a>
+          <a href="https://github.com/sidd-ahuja/rag-doctor">Code and results</a>
+        </div>
+      </article>
 
-      <ul class="findings">
-        <li><b>Agents resist because they reword the question, not because they search more.</b> Query rewriting alone accounts for the drop (84% → 72%); the multi-step loop adds no measurable protection. The black-box poisons rely on copying the exact question.</li>
-        <li><b>Condensing evidence is the strongest defence (70% → 54%).</b> The note-taking step filters out poisoned passages, or collapses five repeated lies into one claim that the model then overrides.</li>
-        <li><b>Repetition is the attack's lever.</b> A single poison is retrieved 99% of the time but succeeds only 37% of the time.</li>
-        <li><b>Self-verification notices but rarely fixes.</b> It flags poisoned contexts 3× more often than clean ones, but mostly turns them into "I don't know".</li>
-        <li><b>The defences hold against adaptive attackers.</b> A black-box attacker that targets them fails; even an oracle that knows the agent's exact query restores poison retrieval to 91% without significantly raising attack success.</li>
-      </ul>
-      <p class="limits">Scope: 100 target questions, one dataset, a 20k-passage corpus and an 8B open model. A reproduce-and-extend study; the report states its limitations in full.</p>
-      <div class="links">
-        <a href="What_Makes_Agentic_RAG_Harder_to_Poison.pdf">Paper (PDF)</a>
-        <a href="https://github.com/sidd-ahuja/rag-doctor">Code</a>
-      </div>
-    </article>
-
-    <article class="feature">
-      <h3>How much accuracy does a smaller detector cost? <span class="status">paper · WS 2026/27</span></h3>
-      <p class="q">Robots must detect objects within a fixed per-frame budget, so engineers routinely trade detector size for speed. I measured that trade-off in a controlled setting: YOLOv8 nano, small and medium on the same 500 COCO images under identical settings, with GPU and CPU latency, size-stratified accuracy and paired bootstrap uncertainty.</p>
-
-      <figure>
-        <svg viewBox="0 0 520 235" role="img" aria-label="AP50 versus GPU latency: nano 63.9% at 9.0 ms, small 72.2% at 14.7 ms, medium 75.9% at 34.4 ms; 30 FPS budget at 33 ms">
+      <article class="paper">
+        <h3>How much accuracy does a smaller detector cost?</h3>
+        <p class="sub">Course paper, Image Processing and Computer Vision, winter term 2026/27</p>
+        <p class="q">Robots must detect objects within a fixed per-frame budget, so engineers routinely trade detector size for speed. I measured that trade-off with model size as the only variable: YOLOv8 nano, small and medium on the same 500 COCO images, with GPU and CPU latency, size-stratified accuracy and paired bootstrap uncertainty.</p>
+        <figure>
+          <svg viewBox="0 0 520 235" role="img" aria-label="AP50 versus GPU latency: nano 63.9% at 9.0 ms, small 72.2% at 14.7 ms, medium 75.9% at 34.4 ms; 30 FPS budget at 33 ms">
           <line class="grid-line" x1="60" x2="500" y1="20" y2="20"/>
           <line class="grid-line" x1="60" x2="500" y1="62.5" y2="62.5"/>
           <line class="grid-line" x1="60" x2="500" y1="105" y2="105"/>
@@ -222,143 +269,169 @@
           <text class="chart-val" x="450" y="59">medium</text>
           <text class="chart-val" x="450" y="74">75.9%</text>
         </svg>
-        <figcaption>AP50 vs. GPU latency for YOLOv8 n/s/m on a 4-class, 500-image COCO val2017 subset. Bars: 95% bootstrap CIs.</figcaption>
-      </figure>
+          <figcaption>Detection accuracy (AP50) against GPU latency for YOLOv8 n/s/m on a four-class, 500-image COCO val2017 subset. Bars are 95% bootstrap confidence intervals.</figcaption>
+        </figure>
+        <ul class="findings">
+          <li><b>Clear diminishing returns.</b> Nano to small buys 7.9 times more AP50 per GPU millisecond than small to medium; nano to medium gains 12.0 points (95% CI 10.3 to 14.1) for 3.8 times the latency.</li>
+          <li><b>Small objects pay the price.</b> Shrinking from medium to nano costs 17.8 AP50 points on small objects but only 7.2 on large ones, mostly as missed detections rather than false alarms.</li>
+          <li><b>A practical rule.</b> For a 30 FPS robot on T4-class hardware, YOLOv8s is the best balance; medium narrowly misses the 33 ms budget.</li>
+        </ul>
+        <div class="links">
+          <a href="How_Much_Accuracy_Does_a_Smaller_Detector_Cost.pdf">Read the paper (PDF)</a>
+          <a href="https://github.com/sidd-ahuja/yolov8-accuracy-latency">Code and notebook</a>
+        </div>
+      </article>
 
-      <ul class="findings">
-        <li><b>Clear diminishing returns.</b> Nano → small buys 7.9× more AP50 per GPU millisecond than small → medium; nano → medium is +12.0 points (95% CI [10.3, 14.1]) for 3.8× the GPU latency.</li>
-        <li><b>Small objects pay the price.</b> Shrinking from medium to nano costs 17.8 AP50 points on small objects but only 7.2 on large ones, and the loss shows up as missed detections, not false alarms.</li>
-        <li><b>Practical rule:</b> for a 30 FPS robot on T4-class hardware, YOLOv8s is the best balance; medium narrowly misses the 33 ms budget.</li>
-      </ul>
-      <div class="links">
-        <a href="How_Much_Accuracy_Does_a_Smaller_Detector_Cost.pdf">Paper (PDF)</a>
-        <a href="https://github.com/sidd-ahuja/yolov8-accuracy-latency">Code</a>
+      <div class="thesis">
+        <h3>Master's thesis: camera and ISP parameter optimization for edge AI</h3>
+        <p>At BSH Hausgeräte (Bosch Group), starting January 2027. How image-signal-processing settings affect the accuracy of vision models running on embedded hardware.</p>
       </div>
-    </article>
-
-    <div class="row">
-      <div class="head"><h3>Master's thesis: camera &amp; ISP parameter optimization for edge AI</h3><span class="sub">BSH Hausgeräte (Bosch Group) · from Jan 2027</span></div>
-      <p class="muted" style="margin:6px 0 0">How image-signal-processing settings affect the accuracy of vision models running on embedded hardware.</p>
     </div>
   </section>
 
   <section id="projects">
     <h2>Projects</h2>
-    <div class="projects">
+    <div class="body">
 
-      <article class="proj">
-        <h3>Multi-Agent Code Review Crew</h3>
+      <article class="project">
+        <h3>Multi-agent code review crew</h3>
         <dl>
-          <dt>What</dt><dd>An autonomous system that reviews GitHub pull requests. A LangGraph supervisor runs three specialist agents (security, performance, correctness) in parallel, and a synthesis agent merges their findings into one review. A custom MCP server exposes GitHub operations as tools, with agentic RAG over the codebase.</dd>
-          <dt>Why</dt><dd>Code review is slow and inconsistent, and most "AI reviewers" are judged by impression. I wanted to see whether specialised agents with real tool access could catch bugs reliably, and to measure it instead of eyeballing it.</dd>
-          <dt>Result</dt><dd class="result">An LLM-as-judge harness over seeded bugs and clean-diff controls: every planted bug caught, zero false positives, ~1.9 s per review, model-agnostic across LLMs.</dd>
-          <dt>Stack</dt><dd><span class="tag">LangGraph</span><span class="tag">MCP</span><span class="tag">Agentic RAG</span><span class="tag">FastAPI</span><span class="tag">ChromaDB</span></dd>
+          <dt>What</dt><dd>An autonomous reviewer for GitHub pull requests. A LangGraph supervisor runs security, performance and correctness agents in parallel, and a synthesis agent merges their findings into one review. A custom MCP server exposes GitHub operations as tools, with agentic RAG over the codebase.</dd>
+          <dt>Why</dt><dd>Code review is slow and inconsistent, and most AI reviewers are judged by impression. I wanted to see whether specialised agents with real tool access could catch bugs reliably, and to measure it instead of eyeballing it.</dd>
+          <dt>Result</dt><dd class="result">An LLM-as-judge harness over seeded bugs and clean-diff controls: every planted bug caught, zero false positives, about 1.9 s per review, consistent across LLMs.</dd>
+          <dt>Stack</dt><dd class="stack">LangGraph, MCP, agentic RAG, FastAPI, ChromaDB</dd>
         </dl>
-        <div class="links"><a href="https://github.com/sidd-ahuja/code-review-crew">GitHub →</a></div>
+        <div class="links"><a href="https://github.com/sidd-ahuja/code-review-crew">View on GitHub</a></div>
       </article>
 
-      <article class="proj">
-        <h3>Robotics Research Copilot</h3>
+      <article class="project">
+        <h3>Robotics research copilot</h3>
         <dl>
-          <dt>What</dt><dd>A multimodal RAG system over a Qdrant vector store that ingests robotics papers (text, figures and diagrams from PDFs) and answers questions through a LangGraph ReAct agent, deployed as a web app and REST API.</dd>
-          <dt>Why</dt><dd>In robotics papers the key information often sits in figures and diagrams, which text-only search misses. I wanted an assistant that reads those too, and a way to tune chunking, embeddings and prompts by comparison rather than guesswork.</dd>
-          <dt>Result</dt><dd class="result">Answers grounded in the source papers in ~2–3 s end to end; deployed on Hugging Face Spaces with CI/CD that redeploys on every push.</dd>
-          <dt>Stack</dt><dd><span class="tag">LangGraph</span><span class="tag">Multimodal RAG</span><span class="tag">Qdrant Cloud</span><span class="tag">FastAPI</span><span class="tag">Gradio</span><span class="tag">HF Spaces</span></dd>
+          <dt>What</dt><dd>A multimodal RAG assistant over robotics papers that retrieves from both text and figures, driven by a LangGraph ReAct agent and served through FastAPI and Gradio.</dd>
+          <dt>Why</dt><dd>In robotics papers the key information often sits in figures and diagrams, which text-only search misses. I wanted an assistant that reads those too, tuned by comparison rather than guesswork.</dd>
+          <dt>Result</dt><dd class="result">Answers grounded in the source papers in two to three seconds; deployed on Hugging Face Spaces with CI/CD that redeploys on every push.</dd>
+          <dt>Stack</dt><dd class="stack">LangGraph, multimodal RAG, Qdrant Cloud, FastAPI, Gradio</dd>
         </dl>
-        <div class="links"><a href="https://github.com/sidd-ahuja/robotics-research-copilot">GitHub →</a></div>
+        <div class="links"><a href="https://github.com/sidd-ahuja/robotics-research-copilot">View on GitHub</a></div>
       </article>
 
-      <article class="proj">
-        <h3>UR3e Vegetable Sorting Robotic Arm <span class="status">team project</span></h3>
+      <article class="project">
+        <h3>UR3e vegetable-sorting arm <span class="note">team project</span></h3>
         <dl>
-          <dt>What</dt><dd>A vision-guided UR3e arm in ROS 2 that detects vegetables, localizes them in 3D and sorts them into the correct bins: RGB-D sensing → object detection → 3D coordinate mapping → collision-free motion planning in MoveIt 2.</dd>
-          <dt>My part</dt><dd>The perception-to-grasp chain: object detection, ROI-based depth estimation and point-cloud projection to compute each object's 3D position, and the MoveIt 2 integration that turns those coordinates into correct, collision-free grasps.</dd>
-          <dt>Why</dt><dd>To close the loop from camera pixels to a physical grasp, the part of robotics where a small perception error becomes a missed pick or a collision.</dd>
-          <dt>Result</dt><dd class="result">Autonomous pick-and-place of each item into the correct bin without collisions.</dd>
-          <dt>Stack</dt><dd><span class="tag">ROS 2 Humble</span><span class="tag">MoveIt 2</span><span class="tag">Intel RealSense</span><span class="tag">Python</span><span class="tag">C++</span></dd>
+          <dt>What</dt><dd>A vision-guided UR3e arm in ROS 2 that detects vegetables, localizes them in 3D and sorts them into the correct bins: RGB-D sensing, detection, 3D coordinate mapping and collision-free motion planning in MoveIt 2.</dd>
+          <dt>My part</dt><dd>The perception-to-grasp chain: object detection, ROI-based depth estimation and point-cloud projection for each object's 3D position, and the MoveIt 2 integration that turns those coordinates into correct grasps.</dd>
+          <dt>Why</dt><dd>To close the loop from camera pixels to a physical grasp, where a small perception error becomes a missed pick or a collision.</dd>
+          <dt>Result</dt><dd class="result">Autonomous pick-and-place of each item into the correct bin without collisions, on real hardware.</dd>
+          <dt>Stack</dt><dd class="stack">ROS 2 Humble, MoveIt 2, Intel RealSense, Python, C++</dd>
         </dl>
-        <div class="links"><a href="https://github.com/sidd-ahuja/ur3e_vegetable_sorting_ROS2_humble">GitHub →</a></div>
+        <div class="links"><a href="https://github.com/sidd-ahuja/ur3e_vegetable_sorting_ROS2_humble">View on GitHub</a></div>
       </article>
 
-      <article class="proj">
-        <h3>Smart Appliance Assistant <span class="status">course project</span></h3>
+      <article class="project">
+        <h3>Smart appliance assistant <span class="note">course project</span></h3>
         <dl>
-          <dt>What</dt><dd>A voice assistant that recognizes household appliances in a live video stream and answers questions about them. A wake word triggers speech-to-text, the detected appliance and question go to an LLM, and the answer is spoken back.</dd>
-          <dt>Why</dt><dd>Appliance manuals are rarely at hand when something goes wrong. Pointing a camera and asking out loud is a more natural interface than searching a PDF.</dd>
-          <dt>Result</dt><dd class="result">A YOLOv8 detector trained from scratch on a custom, self-annotated 4-class dataset, tuned for real-time use, inside a full vision + voice + LLM pipeline.</dd>
-          <dt>Stack</dt><dd><span class="tag">YOLOv8</span><span class="tag">OpenCV</span><span class="tag">STT / TTS</span><span class="tag">Llama 3.3 (Groq)</span><span class="tag">Streamlit</span></dd>
+          <dt>What</dt><dd>A voice assistant that recognizes household appliances in a live video stream and answers questions about them: a wake word starts speech-to-text, the detected appliance and question go to an LLM, and the answer is spoken back.</dd>
+          <dt>Why</dt><dd>Appliance manuals are rarely at hand when something goes wrong; pointing a camera and asking out loud is a more natural interface.</dd>
+          <dt>Result</dt><dd class="result">A YOLOv8 detector trained on a custom, self-annotated four-class dataset and tuned for real-time use, inside a full vision, voice and LLM pipeline.</dd>
+          <dt>Stack</dt><dd class="stack">YOLOv8, OpenCV, speech-to-text and text-to-speech, Llama 3.3 via Groq, Streamlit</dd>
         </dl>
-        <div class="links"><a href="https://github.com/sidd-ahuja/Smart-Appliance-Assistant">GitHub →</a></div>
+        <div class="links"><a href="https://github.com/sidd-ahuja/Smart-Appliance-Assistant">View on GitHub</a></div>
       </article>
-
     </div>
   </section>
 
   <section id="experience">
     <h2>Experience</h2>
-    <div class="row">
-      <div class="head"><h3>Software Development Engineer</h3><span class="sub">Incedo Inc., Gurugram · Jul 2023 – Aug 2024</span></div>
-      <ul>
-        <li>Built and shipped an LLM-based conversational AI system to production in Python, owning prompt engineering and response-quality tuning end to end.</li>
-        <li>Reduced average inference latency by 30% by benchmarking and optimizing the model-serving pipeline.</li>
-        <li>Built an automated evaluation harness that scored model outputs against a test set before every release, integrated into CI/CD so nothing shipped without a measured result.</li>
-      </ul>
-    </div>
-    <div class="row">
-      <div class="head"><h3>Project Manager: AI-based CCTV deployment</h3><span class="sub">One Up Power Systems, Delhi · Sep 2024 – Jan 2025</span></div>
-      <ul>
-        <li>Managed end-to-end deployment of AI-based number-plate (ANPR) and face-recognition (FRS) cameras across multiple sites for a government tender, coordinating engineering and installation teams, OEMs and government stakeholders.</li>
-        <li>Translated ambiguous requirements into concrete technical decisions with fixed deadlines, and documented specs and next steps for technical and non-technical audiences.</li>
-      </ul>
-    </div>
-    <div class="row">
-      <div class="head"><h3>Quality Control Intern</h3><span class="sub">Tata Motors Ltd., Lucknow · Jan 2022 – Jun 2022</span></div>
-      <ul>
-        <li>Trained and deployed a CNN-based visual inspection system on a live BIW paint-shop line (NVIDIA Quadro P4000, dual Basler acA2440 cameras).</li>
-        <li>Built the pipeline from image acquisition and preprocessing to classification of three defect classes and automated flagging, cutting manual inspection time by 7–10 minutes per vehicle.</li>
-      </ul>
+    <div class="body">
+      <div class="entry">
+        <div class="when">Sep 2024 – Jan 2025</div>
+        <div>
+          <h3>Project Manager</h3>
+          <p class="org">One Up Power Systems, Delhi</p>
+          <ul>
+            <li>Managed the multi-site deployment of AI number-plate (ANPR) and face-recognition (FRS) cameras for a government tender, coordinating engineering and installation teams, OEMs and government stakeholders.</li>
+            <li>Turned ambiguous requirements into concrete technical decisions with fixed deadlines, and documented specs for technical and non-technical audiences.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="entry">
+        <div class="when">Jul 2023 – Aug 2024</div>
+        <div>
+          <h3>Software Development Engineer</h3>
+          <p class="org">Incedo Inc., Gurugram</p>
+          <ul>
+            <li>Built and shipped an LLM-based conversational system to production in Python, owning prompt engineering and response-quality tuning.</li>
+            <li>Cut average inference latency by 30% by benchmarking and optimizing the model-serving pipeline.</li>
+            <li>Built an automated evaluation harness that scored model outputs before every release, integrated into CI/CD so nothing shipped without a measured result.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="entry">
+        <div class="when">Jan 2022 – Jun 2022</div>
+        <div>
+          <h3>Quality Control Intern</h3>
+          <p class="org">Tata Motors, Lucknow</p>
+          <ul>
+            <li>Trained and deployed CNN-based visual inspection on a live body-in-white paint-shop line (NVIDIA Quadro P4000, dual Basler cameras).</li>
+            <li>Classified three defect types with automated flagging, cutting manual inspection time by 7 to 10 minutes per vehicle.</li>
+          </ul>
+        </div>
+      </div>
     </div>
   </section>
 
   <section id="education">
     <h2>Education</h2>
-    <div class="row">
-      <div class="head"><h3>M.Eng. Intelligent Robotics</h3><span class="sub">Technische Hochschule Deggendorf (Cham), Germany · Mar 2025 – expected Nov 2027</span></div>
-      <p class="muted" style="margin:6px 0 0;font-size:15px">Coursework: computer vision, embedded systems, sensor fusion, control engineering, multi-agent systems, ROS 2, SLAM, robot simulation.</p>
-    </div>
-    <div class="row">
-      <div class="head"><h3>B.Eng. Mechatronics</h3><span class="sub">Thapar Institute of Engineering &amp; Technology, Patiala, India · Aug 2019 – May 2023</span></div>
-      <p class="muted" style="margin:6px 0 0;font-size:15px">Bachelor thesis: smart system for CNG leakage detection. Mechatronics and Robotics Society: programmed the flight controller of a team-built quadcopter in embedded C.</p>
+    <div class="body">
+      <div class="entry">
+        <div class="when">Mar 2025 – Nov 2027 (expected)</div>
+        <div>
+          <h3>M.Eng. Intelligent Robotics</h3>
+          <p class="org">Technische Hochschule Deggendorf, Cham campus, Germany</p>
+          <p>Computer vision, embedded systems, sensor fusion, control engineering, multi-agent systems, ROS 2, SLAM, robot simulation.</p>
+        </div>
+      </div>
+      <div class="entry">
+        <div class="when">Aug 2019 – May 2023</div>
+        <div>
+          <h3>B.Eng. Mechatronics</h3>
+          <p class="org">Thapar Institute of Engineering and Technology, Patiala, India</p>
+          <p>Thesis on a smart system for CNG leakage detection. In the Mechatronics and Robotics Society, I programmed the flight controller of a team-built quadcopter in embedded C.</p>
+        </div>
+      </div>
     </div>
   </section>
 
   <section id="skills">
-    <h2>Skills &amp; Certifications</h2>
-    <dl class="skills">
-      <dt>Languages</dt><dd>Python, C++</dd>
-      <dt>GenAI &amp; agents</dt><dd>LLM applications, multi-agent orchestration (LangGraph), custom MCP servers, agentic &amp; standard RAG, prompting and context engineering, tool calling</dd>
-      <dt>Evaluation</dt><dd>Benchmark design, LLM-as-judge (and validating it), bootstrap confidence intervals, ablation studies, latency profiling</dd>
-      <dt>Vision &amp; robotics</dt><dd>YOLOv8, CNN-based inspection, OpenCV, ROS 2, MoveIt 2, RGB-D perception and sensor fusion</dd>
-      <dt>Embedded</dt><dd>Embedded C (flight-controller programming), latency profiling on GPU/CPU, edge-AI deployment trade-offs</dd>
-      <dt>Tools &amp; infra</dt><dd>LangChain, FastAPI, Gradio, Streamlit, Qdrant, ChromaDB, Ollama, PostgreSQL, Docker, Git, GitHub Actions, AWS (S3, EC2)</dd>
-      <dt>Certifications</dt><dd>AWS Certified Cloud Practitioner · Databricks Accredited Generative AI Fundamentals</dd>
-    </dl>
+    <h2>Skills</h2>
+    <div class="body">
+      <dl class="skills">
+        <dt>Languages</dt><dd>Python, C++, embedded C</dd>
+        <dt>LLMs and agents</dt><dd>Multi-agent orchestration with LangGraph, custom MCP servers, agentic and standard RAG, prompt and context engineering, tool calling</dd>
+        <dt>Evaluation</dt><dd>Benchmark design, ablation studies, bootstrap confidence intervals, LLM-as-judge and its validation, latency profiling</dd>
+        <dt>Vision and robotics</dt><dd>YOLOv8, CNN-based inspection, OpenCV, ROS 2, MoveIt 2, RGB-D perception and sensor fusion</dd>
+        <dt>Infrastructure</dt><dd>FastAPI, Gradio, Streamlit, Qdrant, ChromaDB, Ollama, PostgreSQL, Docker, Git, GitHub Actions, AWS</dd>
+        <dt>Certifications</dt><dd>AWS Certified Cloud Practitioner; Databricks Generative AI Fundamentals</dd>
+      </dl>
+    </div>
   </section>
 
-  <section id="contact">
+  <section id="contact" class="contact">
     <h2>Contact</h2>
-    <p>I'm looking for PhD and research positions in trustworthy AI and robot perception, and for full-time applied-AI roles from July 2027. Email is the fastest way to reach me.</p>
-    <div class="btns">
-      <a class="btn primary" href="mailto:sidd.ahuja14@gmail.com">sidd.ahuja14@gmail.com</a>
-      <a class="btn" href="https://linkedin.com/in/siddahuja">LinkedIn</a>
-      <a class="btn" href="https://github.com/sidd-ahuja">GitHub</a>
+    <div class="body">
+      <p>I'm looking for PhD and research positions in trustworthy AI and robot perception, and for applied-AI roles from July 2027. Email is the quickest way to reach me.</p>
+      <div class="links">
+        <a href="mailto:sidd.ahuja14@gmail.com">sidd.ahuja14@gmail.com</a>
+        <a href="https://linkedin.com/in/siddahuja">LinkedIn</a>
+        <a href="https://github.com/sidd-ahuja">GitHub</a>
+      </div>
     </div>
   </section>
 
 </main>
 
 <footer>
-  <div class="wrap">© 2026 Siddharth Ahuja</div>
+  <div class="page">© 2026 Siddharth Ahuja</div>
 </footer>
 
 </body>
