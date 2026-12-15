@@ -116,6 +116,12 @@
   /* justified body text: every line ends at the same right edge */
   p, li, dd{text-align:justify; text-justify:inter-word; -webkit-hyphens:auto; hyphens:auto}
   .sub, .stack, .skills dt, .project dt, .entry .when, .facts dd, .links{text-align:left; -webkit-hyphens:manual; hyphens:manual}
+  /* centred hero */
+  .hero{text-align:center}
+  .hero .lede{margin-left:auto;margin-right:auto;text-align:center;-webkit-hyphens:manual;hyphens:manual}
+  .hero .actions{justify-content:center}
+  .facts{max-width:860px;margin-left:auto;margin-right:auto}
+  .facts dd{text-align:center}
   @media (max-width:860px){
     .page{padding:0 22px}
     .top nav{display:none}
